@@ -1,0 +1,533 @@
+(                                                                                                                        
+( |--------------------------------------------|-------|-------|--------------------------------------------------------|
+( |  USINAS NUCLEARES                          |  MÁQ. | C.SAT.|                       Observação                       |
+( |--------------------------------------------|-------|-------|--------------------------------------------------------|
+( |                                            |       |       |                                                        |
+( |  UTN Angra 3                               |   102 |  0102 | = UTN Angra 2                                          |
+( |                                            |       |       |                                                        |
+( |--------------------------------------------|-------|-------|--------------------------------------------------------|
+( |  USINAS HIDROELÉTRICAS                     |  MÁQ. | C.SAT.|                       Observação                       |
+( |--------------------------------------------|-------|-------|--------------------------------------------------------|
+( |                                            |       |       |                                                        |
+( |  UHE Telêmaco Borba                        |  4005 |  4005 | = UHE Porto Estrela                                    |
+( |  UHE Itaguaçu                              |  4007 |  4007 | = UHE Dona Francisca                                   |
+( |  UHE Baú I                                 |  4015 |  4015 | = UHE Candonga                                         |
+( |  UHE Ribeiro Gonçalves                     |  4024 |  4024 | = UHE Funil                                            |
+( |  UHE Uruçuí                                |  4025 |  4025 | = UHE Volta Grande                                     |
+( |  UHE Riacho Seco                           |  4026 |  4026 | = UHE Ibitinga                                         |
+( |  UHE Itapiranga                            |  4031 |  4031 | = UHE Irapé                                            |
+( |  UHE Serra Quebrada                        |  4038 |  4038 | = UHE Peixe Angical (Xl provisório)                    |
+( |  UHE Marabá                                |  4042 |  4042 | = UHE Jupiá 440 kV (Eng. Souza Dias)                   |
+( |  UHE Pai Querê                             |  1513 |  1513 | = UHE Jupiá 138 kV (Eng. Souza Dias)                   |
+( |  UHE Traíra II                             |  1514 |  1514 | = UHE Cachoeira Dourada - 11                           |
+( |  UHE Estreito Paranaíba                    |  1519 |  1519 | = UHE Canoas I                                         |
+( |  UHE Castelhano                            |  1516 |  1516 | = UHE Canoas I                                         |
+( |  UHE Cachoeira                             |  1517 |  1517 | = UHE Canoas I                                         |
+( |  UHE Tabajara                              |  8306 |  8306 | = UHE Aimorés                                          |
+( |  UHE Itaocara I                            |  8307 |  8307 | = UHE Itiquira - M2                                    |
+( |  UHE Davinópolis                           |  8308 |  8308 | = UHE Canoas I                                         |
+( |  UHE Apertados                             |  8309 |  8309 | = UHE Canoas I                                         |
+( |  UHE Ercilândia                            |  8310 |  8310 | = UHE Canoas I                                         |
+( |  UHE Comissário                            |  8311 |  8311 | = UHE Canoas I                                         |
+( |  UHE Foz do Piquiri                        |  8312 |  8312 | = UHE Canoas I                                         |
+( |  UHE Castanheira                           |  1800 |  1800 | = UHE Candonga                                         |
+( |  UHE Mirador                               |   950 |   950 | = UHE Candonga                                         |
+( |  UHE Couto Magalhães (Cachoeira C. de M.)  |   952 |   952 | = UHE Candonga                                         |
+( |  UHE Maranhão Baixo                        |   954 |   954 | = UHE Candonga                                         |
+( |  UHE Bem Querer J1A                        |  1116 |  1116 | = UHE Funil Grande                                     |
+( |  UHE Coaracy Nunes 2                       |  1117 |  1117 | = UHE Água Vermelha (J. E. Moraes)                     |
+( |  UHE Porto Galeano                         |   515 |  0515 | = UHE Bariri                                           |
+( |                                            |       |       |                                                        |
+( |--------------------------------------------|-------|-------|--------------------------------------------------------|
+( |  USINAS TERMOELÉTRICAS                     |  MÁQ. | C.SAT.|                       Observação                       |
+( |--------------------------------------------|-------|-------|--------------------------------------------------------|
+( |                                            |       |       |                                                        |
+( |  UTE FAFEN 1                               |  1512 |  1512 | = UTE Willian Arjona - UG03 e UG04; Excluído da BD ONS |
+( |  UTE FAFEN 2                               |  1518 |  1518 | = UTE Tambaqui; Excluído da BD ONS                     |
+( |  UTE Canoas 2                              |  5013 |  5013 | = UTE Sepé Tiaraju - Vapor                             |
+( |  UTE Seival                                |  5006 |  5006 | = UTE Porto do Pecém I                                 |
+( |  UTE GNA Porto do Açu III - Gás            |  6822 |  6822 | = UTE Novo Tempo - Gás                                 |
+( |  UTE GNA Porto do Açu III - Vapor          |  6823 |  6823 | = UTE Novo Tempo - Vapor                               |
+( |  UTE Rio Grande                            |  1111 |  1111 |                                                        |
+( |  UTE Nardini Aporé - G1                    |  7809 |  7809 |                                                        |
+( |  UTE Nardini Aporé - G2                    |  7810 |  7810 |                                                        |
+( |  UTE Nardini Aporé - G3 e G4               |  7811 |  7811 |                                                        |
+( |                                            |       |       |                                                        |
+( |--------------------------------------------|-------|-------|--------------------------------------------------------|
+( |  COMPENSADORES SÍNCRONOS                   |  MÁQ. | C.SAT.|                       Observação                       |
+( |--------------------------------------------|-------|-------|--------------------------------------------------------|
+( |                                            |       |       |                                                        |
+( |  CS ANAPU-SIN013                           |  1115 |  1115 | = CS Tijuco Preto                                      |
+( |                                            |       |       |                                                        |
+( |--------------------------------------------|-------|-------|--------------------------------------------------------|
+(                                                                                                                        
+(===============================================================================
+( DADOS DE MODELOS DE MÁQUINAS SÍNCRONAS - ESTIMADOS                            
+(===============================================================================
+(                                                                               
+(************* Máquinas de Polos Salientes ( Usinas Hidrelétricas ) ************
+DMDG MD02
+(
+(....... UHE Têlemaco Borba = UHE Porto Estrela
+(No)   (CS) (Xd )(Xq )(X'd)     (X"d)(Xl )(T'd)     (T"d)(T"q)
+4005   4005 104.0 82.0 34.0      26.0 14.0 4.96      0.06 0.12
+(No)   (Ra )( H )( D )(MVA)Fr C
+4005        2.440     66.67   N
+(
+(....... UHE Itaguaçu = UHE Dona Francisca
+(No)   (CS) (Xd )(Xq )(X'd)     (X"d)(Xl )(T'd)     (T"d)(T"q)
+4007   4007  92.7 61.8 24.1      16.6 10.24.881      .027 .130
+(No)   (Ra )( H )( D )(MVA)Fr C
+4007   0.5403.383     72.22   N
+(
+(....... UHE Baú I = UHE Candonga
+(No)   (CS) (Xd )(Xq )(X'd)     (X"d)(Xl )(T'd)     (T"d)(T"q)
+4015   4015 100.0 63.0 29.6      23.3 14.6  4.9     0.025 0.10
+(No)   (Ra )( H )( D )(MVA)Fr C
+4015         2.67      40.8   N
+(
+(....... UHE Ribeiro Gonçalves = UHE Funil
+(No)   (CS) (Xd )(Xq )(X'd)     (X"d)(Xl )(T'd)     (T"d)(T"q)
+4024   4024 97.1863.8031.90     28.1220.72 8.13      .048 .140
+(No)   (Ra )( H )( D )(MVA)Fr C
+4024        2.212     62.78   N
+(
+(....... UHE Uruçuí = UHE Volta Grande
+(No)   (CS) (Xd )(Xq )(X'd)     (X"d)(Xl )(T'd)     (T"d)(T"q)
+4025   4025 107.068.9032.00     22.7015.30 3.26      .030 .065
+(No)   (Ra )( H )( D )(MVA)Fr C
+4025        2.810     74.44   N
+(
+(....... UHE Riacho Seco = UHE Ibitinga
+(No)   (CS) (Xd )(Xq )(X'd)     (X"d)(Xl )(T'd)     (T"d)(T"q)
+4026   4026 77.2655.4733.68     24.1116.64 3.00      .028 .047
+(No)   (Ra )( H )( D )(MVA)Fr C
+4026        1.000     38.33   N
+(
+(....... UHE Itapiranga = UHE Irapé
+(No) O (CS) (Xd )(Xq )(X'd)     (X"d)(Xl )(T'd)     (T"d)(T"q)
+4031   4031 105.0 77.0 39.0      28.0 13.0 8.00      0.06 0.08
+(No)   (Ra )( H )( D )(MVA)Fr C
+4031        3.435     169.5   N
+(
+(....... UHE Serra Quebrada = UHE Peixe Angical
+(    --> Xl provisório
+(No)   (CS) (Xd )(Xq )(X'd)     (X"d)(Xl )(T'd)     (T"d)(T"q)
+4038   4038  97.0 66.0 35.0      31.0 14.04.635     0.0520.105
+(No)   (Ra )( H )( D )(MVA)Fr C
+4038         4.91     184.4   N
+(
+(....... UHE Marabá = UHE Jupiá 440 kV ( Eng. Souza Dias )
+(No)   (CS) (Xd )(Xq )(X'd)     (X"d)(Xl )(T'd)     (T"d)(T"q)
+4042   4042 85.0055.0027.00     18.03 11.0 3.93      .067 .137
+(No)   (Ra )( H )( D )(MVA)Fr C
+4042        4.500     133.3   N
+(
+(....... UHE Pai Querê = UHE Jupiá 138 kV ( Eng. Souza Dias )
+(No)   (CS) (Xd )(Xq )(X'd)     (X"d)(Xl )(T'd)     (T"d)(T"q)
+1513   1513 85.0055.0027.00     18.03 11.0 3.93      .067 .137
+(No)   (Ra )( H )( D )(MVA)Fr C
+1513        4.500     111.1   N
+(
+(....... UHE Traíra 2 = UHE Cachoeira Dourada-11
+(No)   (CS) (Xd )(Xq )(X'd)     (X"d)(Xl )(T'd)     (T"d)(T"q)
+1514   1514 126.386.1936.21     24.6512.33 4.99      0.06 0.14
+(No)   (Ra )( H )( D )(MVA)Fr C
+1514        2.941      22.2   N
+(
+(....... UHE Estreito Paranaíba = UHE Canoas I
+(No)   (CS) (Xd )(Xq )(X'd)     (X"d)(Xl )(T'd)     (T"d)(T"q)
+1519   1519  73.8 55.8 28.8      19.8 19.8 4.50      .045 .050
+(No)   (Ra )( H )( D )(MVA)Fr C
+1519        2.799      31.1   N
+(
+(....... UHE Castelhano = UHE Canoas I
+(No)   (CS) (Xd )(Xq )(X'd)     (X"d)(Xl )(T'd)     (T"d)(T"q)
+1516   1516  73.8 55.8 28.8      19.8 19.8 4.50      .045 .050
+(No)   (Ra )( H )( D )(MVA)Fr C
+1516        2.799      35.5   N
+(
+(....... UHE Cachoeira = UHE Canoas I
+(No)   (CS) (Xd )(Xq )(X'd)     (X"d)(Xl )(T'd)     (T"d)(T"q)
+1517   1517  73.8 55.8 28.8      19.8 19.8 4.50      .045 .050
+(No)   (Ra )( H )( D )(MVA)Fr C
+1517        3.494      35.    N
+(
+((....... UHE Cachoeira Caldeirão = UHE Jirau
+( 06/23: Usina está em operação (CEG: UHE.PH.AP.031186-3.1)
+((No)   (CS) (Ld )(Lq )(L'd)     (L"d)(Ll )(T'd)     (T"d)(T"q)
+(8304   8304  92.0 63.8 34.8      30.0 21.0 4.92     0.0610.122
+((No)   (Ra )( H )( D )(MVA)Fr C
+(8304     0.6  1.60.51783.33   N
+(
+(....... UHE Tabajara = UHE Aimorés
+(No) O (CS) (Xd )(Xq )(X'd)     (X"d)(Xl )(T'd)     (T"d)(T"q)
+8306   8306  86.0 59.0 30.0      26.0 15.0 4.15      0.05 0.12
+(No)   (Ra )( H )( D )(MVA)Fr C
+8306         2.86     137.0   N
+(
+(....... UHE Itaocara I =  UHE Itiquira - M2
+(No)   (CS) (Xd )(Xq )(X'd)     (X"d)(Xl )(T'd)     (T"d)(T"q)
+8307   8307  97.0 70.0 25.0      22.0 12.0 6.90      0.10 0.15
+(No)   (Ra )( H )( D )(MVA)Fr C
+8307        2.61       85.    N
+(
+(....... UHE Davinópolis = UHE Canoas I
+(No)   (CS) (Xd )(Xq )(X'd)     (X"d)(Xl )(T'd)     (T"d)(T"q)
+8308   8308  73.8 55.8 28.8      19.8 19.8 4.50      .045 .050
+(No)   (Ra )( H )( D )(MVA)Fr C
+8308        2.799      29.0   N
+(
+(....... UHE Apertados = UHE Canoas I
+(No)   (CS) (Xd )(Xq )(X'd)     (X"d)(Xl )(T'd)     (T"d)(T"q)
+8309   8309  73.8 55.8 28.8      19.8 19.8 4.50      .045 .050
+(No)   (Ra )( H )( D )(MVA)Fr C
+8309        2.799      54.0   N
+(
+(....... UHE Ercilândia = UHE Canoas I
+(No)   (CS) (Xd )(Xq )(X'd)     (X"d)(Xl )(T'd)     (T"d)(T"q)
+8310   8310  73.8 55.8 28.8      19.8 19.8 4.50      .045 .050
+(No)   (Ra )( H )( D )(MVA)Fr C
+8310        2.799      29.0   N
+(
+(....... UHE Comissário = UHE Canoas I
+(No)   (CS) (Xd )(Xq )(X'd)     (X"d)(Xl )(T'd)     (T"d)(T"q)
+8311   8311  73.8 55.8 28.8      19.8 19.8 4.50      .045 .050
+(No)   (Ra )( H )( D )(MVA)Fr C
+8311        2.799      55.0   N
+(
+(....... UHE Foz do Piquiri = UHE Canoas I
+(No)   (CS) (Xd )(Xq )(X'd)     (X"d)(Xl )(T'd)     (T"d)(T"q)
+8312   8312  73.8 55.8 28.8      19.8 19.8 4.50      .045 .050
+(No)   (Ra )( H )( D )(MVA)Fr C
+8312        2.799      38.0   N
+(
+(....... UHE Castanheira = UHE Risoleta Neves ( Candonga )
+(No)   (CS) (Xd )(Xq )(X'd)     (X"d)(Xl )(T'd)     (T"d)(T"q)
+1800   1800 100.0 63.0 29.6      23.3 14.6  4.9     0.025 0.10
+(No)   (Ra )( H )( D )(MVA)Fr C
+1800         2.67      52.0   N
+(
+(....... UHE Mirador = UHE Risoleta Neves ( Candonga )
+(No)   (CS) (Xd )(Xq )(X'd)     (X"d)(Xl )(T'd)     (T"d)(T"q)
+ 950    950 100.0 63.0 29.6      23.3 14.6  4.9     0.025 0.10
+(No)   (Ra )( H )( D )(MVA)Fr C
+ 950         2.67      42.0   N
+(
+(....... UHE Couto Magalhães = UHE Risoleta Neves ( Candonga )
+(No)   (CS) (Xd )(Xq )(X'd)     (X"d)(Xl )(T'd)     (T"d)(T"q)
+ 952    952 100.0 63.0 29.6      23.3 14.6  4.9     0.025 0.10
+(No)   (Ra )( H )( D )(MVA)Fr C
+ 952         2.67      39.0   N
+(
+(....... UHE Maranhão Baixo = UHE Risoleta Neves ( Candonga )
+(No)   (CS) (Xd )(Xq )(X'd)     (X"d)(Xl )(T'd)     (T"d)(T"q)
+ 954    954 100.0 63.0 29.6      23.3 14.6  4.9     0.025 0.10
+(No)   (Ra )( H )( D )(MVA)Fr C
+ 954         2.67      42.0   N
+(
+(....... CS ANAPU-SIN013 = CS Tijuco Preto
+(No)   (CS) (Xd )(Xq )(X'd)     (X"d)(Xl )(T'd)     (T"d)(T"q)
+1115   1115 170.0100.0 37.0      25.0 17.5 9.00      .060 .200
+(No)   (Ra )( H )( D )(MVA)Fr C
+1115        1.600     300.0   N
+(
+(....... UHE Bem Querer J1A = UHE Funil Grande
+(No)   (CS) (Xd )(Xq )(X'd)     (X"d)(Xl )(T'd)     (T"d)(T"q)
+1116   1116  87.0 63.0 27.0      20.0 16.0 4.60     0.062 0.13
+(No)   (Ra )( H )( D )(MVA)Fr C
+1116        3.031      63.2   N
+(
+(....... UHE Coaracy Nunes 2 = UHE Água Vermelha ( J. E. Moraes )
+(No)   (CS) (Xd )(Xq )(X'd)     (X"d)(Xl )(T'd)     (T"d)(T"q)
+1117   1117 91.0057.0026.00     21.0015.00 6.20      .043 .074
+(No)   (Ra )( H )( D )(MVA)Fr C
+1117        4.030     250.0   N
+(
+999999
+(
+(***************** Máquinas de Polos Lisos ( Usinas Térmicas ) *****************
+DMDG MD03
+(
+(.......UTE FAFEN 1 = UTE W.Arjona 3 e 4
+(No) O (CS) (Xd )(Xq )(X'd)(X'q)(X"d)(Xl )(T'd)(T'q)(T"d)(T"q)
+1512   1512 216.4200.7 23.0 44.0 16.0 13.0  5.2 0.530.0200.025
+(No)   (Ra )( H )( D )(MVA)Fr C
+1512          6.2     41.11   N
+(
+(... UTE FAFEN 2  (Gerador similar: UTE Tambaqui 9,321MVA - Gas )
+(No)   (CS) (Xd )(Xq )(X'd)(X'q)(X"d)(Xl )(T'd)(T'q)(T"d)(T"q)
+1518   1518 155.0 79.0 29.5 73.0 19.7 13.5 4.70 2.50 .032 .128
+(No)   (Ra )( H )( D )(MVA)Fr C
+1518         0.21 2.00 7.89   N
+(
+((....... UTE Sepé Tiaraju - Vapor
+((No)   (CS) (Xd )(Xq )(X'd)(X'q)(X"d)(Xl )(T'd)(T'q)(T"d)(T"q)
+(2607   2607  235. 223. 25.8 45.0 17.5 18.3  8.3 0.58 .044 0.06
+((No)   (Ra )( H )( D )(MVA)Fr C
+(2607          3.5      104.   N
+((
+(....... UTE CANOAS 2 = Sepe TIARAJU
+(No)   (CS) (Xd )(Xq )(X'd)(X'q)(X"d)(Xl )(T'd)(T'q)(T"d)(T"q)
+5013   5013  235. 223. 25.8 45.0 17.5 18.3  8.3 0.58 .044 0.06
+(No)   (Ra )( H )( D )(MVA)Fr C
+5013          3.5      180.   N
+(
+(....... UTE SEIVAL = UTE MPX
+(No)   (CS) (Xd )(Xq )(X'd)(X'q)(X"d)(Xl )(T'd)(T'q)(T"d)(T"q)
+5006   5006 207.0204.242.1258.7431.7826.237.1370.7930.0470.067
+(No)   (Ra )( H )( D )(MVA)Fr C
+5006   0.086 3.46      380.   N
+(
+((....... UTE MAUA 3 GAS2 = UTE BAIXADA FLUMINENSE GAS
+((No)   (CS) (Ld )(Lq )(L'd)(L'q)(L"d)(Ll )(T'd)(T'q)(T"d)(T"q)
+(3689   3687 193.0182.0 24.0 43.0 18.0 13.57.0390.5570.0400.081
+((No)   (Ra )( H )( D )(MVA)Fr C
+(3689   .1095 5.35     214.0   N
+(==============================================================
+(
+(....... UTN Angra 3 = UTN Angra 2
+(No)   (CS) (Xd )(Xq )(X'd)(X'q)(X"d)(Xl )(T'd)(T'q)(T"d)(T"q)
+0102   0102 160.0152.046.9087.5031.90 27.0 6.20 2.000.0540.200
+(No)   (Ra )( H )( D )(MVA)Fr C
+0102        4.510     1458.   N
+(
+((....... UTE Novo Tempo Barcarena - Acesso: cópia do modelo 1112
+((No)   (CS) (Xd )(Xq )(X'd)(X'q)(X"d)(Xl )(T'd)(T'q)(T"d)(T"q)
+(6825   6825 252. 239. 29.7 55.5 22.8 18.5 11.14 2.5 .04  .15
+((No)   (Ra )( H )( D )(MVA)Fr C
+(6825   .0632 6.06  1. 355.6   N
+(
+(....... UTE GNA Porto do Açu III - TG - Acesso: cópia do modelo 1112
+(No)   (CS) (Xd )(Xq )(X'd)(X'q)(X"d)(Xl )(T'd)(T'q)(T"d)(T"q)
+6872   6872 252. 239. 29.7 55.5 22.8 18.5 11.14 2.5 .04  .15
+(No)   (Ra )( H )( D )(MVA)Fr C
+6872   .0632 6.06  1. 431.4   N
+(
+(....... UTE GNA Porto do Açu III - TV - Acesso: cópia do modelo 1113
+(No)   (CS) (Xd )(Xq )(X'd)(X'q)(X"d)(Xl )(T'd)(T'q)(T"d)(T"q)
+6873   6873 156.7148.919.8 49.2 17.5 13.3 5.85 2.5  .035 .15
+(No)   (Ra )( H )( D )(MVA)Fr C
+6873   .12226.204  1. 673.4   N
+(==============================================================
+(....... UTE RIO GRANDE (6 x 206 MVA)
+(No)   (CS) (Xd )(Xq )(X'd)(X'q)(X"d)(Xl )(T'd)(T'q)(T"d)(T"q)
+1111   1111 186.3183.334.30127.028.7020.90 5.36 1.50 .042 .253
+(No)   (Ra )( H )( D )(MVA)Fr C
+1111        3.020     256.0   N
+(
+(....... UTE Nardini Aporé - G1 - WEG (1 x 10,6 MW)
+(No)   (CS) (Xd )(Xq )(X'd)(X'q)(X"d)(Xl )(T'd)(T'q)(T"d)(T"q)
+7809   7809 208. 205.   35. 38.   27. 15. 2.127 1.0 .0283 .056
+(No)   (Ra )( H )( D )(MVA)Fr C
+7809        0.668     12.50   N
+(
+(....... UTE Nardini Aporé - G2 - WEG (1 x 15,9 MW)
+(No)   (CS) (Xd )(Xq )(X'd)(X'q)(X"d)(Xl )(T'd)(T'q)(T"d)(T"q)
+7810   7810 190.6188.6  28. 31.  19.8 15. 2.411 .48 .0753 .150
+(No)   (Ra )( H )( D )(MVA)Fr C
+7810        1.042     18.75   N
+(
+(....... UTE Nardini Aporé - G3 e G4 - WEG (2 x 26,6 MW)
+(No)   (CS) (Xd )(Xq )(X'd)(X'q)(X"d)(Xl )(T'd)(T'q)(T"d)(T"q)
+7811   7811 194. 190.   29. 32.   24. 15. 3.505 0.7 .0463 .092
+(No)   (Ra )( H )( D )(MVA)Fr C
+7811        0.881     31.25   N
+(
+(==============================================================
+999999
+(
+(
+(===============================================================================
+( DADOS DE CURVAS DE SATURAÇÃO DAS MÁQUINAS - MODELOS ESTIMADOS
+(===============================================================================
+(
+DCST
+(
+(**************** Usinas Hidrelétricas e Compensadores Síncronos ***************
+(
+(
+(....... UHE Têlemaco Borba = UHE Porto Estrela
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+4005   2 .0431034 5.323554      0.8
+(
+(....... UHE Itaguaçu = UHE Dona Francisca
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+4007   2 .0198435 6.871740      0.8
+(
+(....... UHE Baú I = UHE Candonga
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+4015   2 .0104219 8.539368      0.8
+(
+(....... UHE Ribeiro Gonçalves = UHE Funil
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+4024   2    0.051    7.564      0.8
+(
+(....... UHE Uruçuí = UHE Volta Grande
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+4025   2    0.058    6.922      0.8
+(
+(....... UHE Riacho Seco = UHE Ibitinga
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+4026   2   0.0389    7.682      0.8
+(
+(....... UHE Itapiranga = UHE Irapé
+(No) O T (Y1    ) (Y2    ) (X1    )
+4031   2 .0285714 6.263815     0.80
+(
+(....... UHE Serra Quebrada = UHE Peixe Angical
+(    --> Xl provisório                         
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+4038   2 .0409575 6.828789      0.8
+(
+(....... UHE Marabá = UHE Jupiá 440 kV ( Eng. Souza Dias )
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+4042   2    0.050    6.540      0.8
+(
+(....... UHE Pai Querê = UHE Jupiá 138 kV ( Eng. Souza Dias )
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+1513   2    0.050    6.540      0.8
+(
+(....... UHE Traíra 2 = UHE Cachoeira Dourada-11
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+1514   2    0.050    6.540      0.8
+(
+(....... UHE Estreito Paranaíba = UHE Canoas I
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+1519   2    0.050    6.540      0.8
+(
+(....... UHE Castelhano = UHE Canoas I
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+1516   2    0.050    6.540      0.8
+(
+(....... UHE Cachoeira = UHE Canoas I
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+1517   2    0.050    6.540      0.8
+(
+((....... UHE Cachoeira Caldeirão = UHE Jirau
+((No)   T (  Y1  ) (  Y2  ) (  X1  )
+(8304   2  0.02874  6.23516      0.8
+(
+(....... UHE Tabajara = UHE Aimorés
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+8306   2 .0075219 9.837251      0.8
+(
+(....... UHE Itaocara 1 =  UHE Itiquira - M2
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+8307   2 .0273683 8.407236     0.88
+(
+(....... UHE Davinópolis = UHE Canoas I
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+8308   2    0.050    6.540      0.8
+(
+(....... UHE Apertados = UHE Canoas I
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+8309   2    0.050    6.540      0.8
+(
+(....... UHE Ercilândia = UHE Canoas I
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+8310   2    0.050    6.540      0.8
+(
+(....... UHE Comissário = UHE Canoas I
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+8311   2    0.050    6.540      0.8
+(
+(....... UHE Foz do Piquiri = UHE Canoas I
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+8312   2    0.050    6.540      0.8
+(
+(
+(******************************** Usinas Térmicas ******************************
+(
+(
+(... UTE FAFEN 1(Gerador similar: UTE E. ARJONA
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+1512   2  0.06900   5.1200      0.8
+(
+(... UTE FAFEN 2(Gerador similar: UTE Tambaqui
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+1518   2 .0084795  6.08402      0.8
+(
+(....... UTE SEIVAL = UTE MPX
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+5006   2 0.028310 6.56520      0.8
+(
+(....... UTN Angra 3 = UTN Angra 2
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+0102   2   0.0201   8.5472      0.8
+(
+((....... UTE Sepe Tiaraju
+((No)   T (  Y1  ) (  Y2  ) (  X1  )
+(2607   2   0.0212    8.649      0.8
+(
+(.......CANOAS 2 = Tiaraju
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+5013   2   0.0212    8.649      0.8
+(
+(==============================================================
+(============== PORTO SERGIPE 10 - 09 - 2015 ==================
+(==============================================================
+(....... UHE Castanheira = UHE Risoleta Neves ( Candonga )
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+1800   2 .0104219 8.539368      0.8
+(
+(....... UHE Mirador = UHE Risoleta Neves ( Candonga )
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+ 950   2 .0104219 8.539368      0.8
+(
+(....... UHE Couto Magalhães = UHE Risoleta Neves ( Candonga )
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+ 952   2 .0104219 8.539368      0.8
+(
+(....... UHE Maranhão Baixo = UHE Risoleta Neves ( Candonga )
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+ 954   2 .0104219 8.539368      0.8
+(
+(
+(....... UTE Novo Tempo Barcarena - Acesso: cópia do modelo 1112
+(Nc)   T (  P1  ) (  P2  ) (  P3  )
+6825   2 0.021893 7.349647 0.8
+(
+(....... UTE GNA Porto do Açu III - TG - Acesso: cópia do modelo 1112
+(Nc)   T (  P1  ) (  P2  ) (  P3  )
+6872   2 0.021893 7.349647 0.8
+(
+(....... UTE GNA Porto do Açu III - TV - Acesso: cópia do modelo 1113
+(Nc)   T (  P1  ) (  P2  ) (  P3  )
+6873   2 0.028967 8.996290 0.8
+(
+(....... UTE RIO GRANDE
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+1111   2   0.0323   8.1203      0.8
+(
+(....... CS ANAPU-SIN013 = CS Tijuco Preto
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+1115   2    0.021     6.92      0.8
+(
+(....... UHE Bem Querer J1A = UHE Funil Grande
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+1116   2 .0452464 6.196669      0.8
+(
+(....... UHE COARACY NUNES 2 = UHE A.VERMELHA
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+1117   2   0.0188    7.864      0.8
+(
+(....... UTE Nardini Aporé - G1 - WEG (1 x 10.6MW)
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+7809   2   0.02    8.00000      0.8
+(
+(....... UTE Nardini Aporé - G2 - WEG (1 x 15.9MW)
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+7810   2   0.02    8.00000      0.8
+(
+(....... UTE Nardini Aporé - G3 e G4 - WEG (2 x 26.6MW)
+(No)   T (  Y1  ) (  Y2  ) (  X1  )
+7811   2   0.02    8.00000      0.8
+(
+(-----------------------------------------------------------------------
+(==============================================================
+(==============================================================
+999999
+(
+(
+FIM

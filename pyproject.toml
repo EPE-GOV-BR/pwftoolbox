@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pwftoolbox"
-version = "0.1.0"
-description = "Leitura e escrita de arquivos .PWF do ANAREDE em pandas DataFrames."
+version = "0.3.0"
+description = "Leitura e escrita de PWF do ANAREDE e auxiliares BNT1/BNT2, DMAQ e BLT em pandas DataFrames."
 readme = "README.md"
 license-files = ["LICENSE"]
 authors = [

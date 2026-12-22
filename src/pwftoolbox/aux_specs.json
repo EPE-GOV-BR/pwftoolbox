@@ -1,0 +1,315 @@
+{
+  "title": "Especificacoes dos arquivos auxiliares ANAT0 e ANATEM",
+  "description": "ANAT0 V3.0.8, secoes 4.1-4.3; ANATEM 11.10.0, secoes 3.20, 3.38 e 3.43. Colunas 0-based com fim exclusivo. Pmin BNT1 ajustado para 42-47 (1-based), conforme o exemplo EPE, em vez de 43-47 do manual. Defaults sao documentais.",
+  "version": 2,
+  "file_types": {
+    "BNT1": {
+      "fields": {
+        "Nb": {
+          "name": "Numero da barra terminal",
+          "description": "Identificador da barra no caso ANAREDE; obrigatorio, >= 1.",
+          "colspec": {"start": 0, "end": 5},
+          "type": "int", "required": true, "minimum": 1
+        },
+        "Gr": {
+          "name": "Grupo de maquinas",
+          "description": "Identificador do grupo no caso ANATEM; obrigatorio, >= 1.",
+          "colspec": {"start": 6, "end": 8},
+          "type": "int", "required": true, "minimum": 1
+        },
+        "Co": {
+          "name": "Correlacao entre grupos",
+          "description": "Grupos com o mesmo identificador compartilham unidades. Zero ou vazio indica ausencia de correlacao.",
+          "colspec": {"start": 9, "end": 11},
+          "type": "int", "required": false, "minimum": 0
+        },
+        "Nome": {
+          "name": "Identificacao da barra",
+          "description": "Identificacao alfanumerica de ate oito caracteres da barra. Difere do nome da barra no ANAREDE.",
+          "colspec": {"start": 12, "end": 20},
+          "type": "str", "required": true
+        },
+        "Umn": {
+          "name": "Numero minimo de unidades",
+          "description": "Minimo de unidades a serem despachadas; vazio e interpretado pelo ANAT0 como zero.",
+          "colspec": {"start": 21, "end": 24},
+          "type": "int", "required": false, "default": 0, "minimum": 0
+        },
+        "Umx": {
+          "name": "Numero maximo de unidades",
+          "description": "Maximo de unidades a serem despachadas, maior ou igual a Umn; vazio e interpretado como zero.",
+          "colspec": {"start": 25, "end": 28},
+          "type": "int", "required": false, "default": 0, "minimum": 0
+        },
+        "Pbas": {
+          "name": "Potencia base ativa",
+          "description": "Base do fator de participacao em MW para mais de um grupo na mesma barra. Se vazio, ANAT0 usa Qbas ou Pmax.",
+          "colspec": {"start": 29, "end": 35},
+          "type": "float", "required": false, "minimum": 0
+        },
+        "Qbas": {
+          "name": "Potencia base reativa",
+          "description": "Base do fator de participacao em Mvar para mais de um grupo na mesma barra. Se vazio, ANAT0 usa Pbas ou Qmax/Qmin.",
+          "colspec": {"start": 35, "end": 41},
+          "type": "float", "required": false, "minimum": 0
+        },
+        "Pmin": {
+          "name": "Potencia ativa minima",
+          "description": "Minimo por unidade do grupo em MW.",
+          "colspec": {"start": 41, "end": 47},
+          "type": "float", "required": false, "minimum": 0
+        },
+        "Pmax": {
+          "name": "Potencia ativa maxima",
+          "description": "Maximo por unidade do grupo em MW, maior ou igual a Pmin.",
+          "colspec": {"start": 47, "end": 53},
+          "type": "float", "required": false, "minimum": 0
+        },
+        "Qmin": {
+          "name": "Potencia reativa minima",
+          "description": "Limite indutivo (maximo de absorcao) por unidade em Mvar, <= 0 (o manual indica estritamente negativo).",
+          "colspec": {"start": 53, "end": 59},
+          "type": "float", "required": false, "maximum": 0
+        },
+        "Qmax": {
+          "name": "Potencia reativa maxima",
+          "description": "Limite capacitivo (maximo de geracao) por unidade em Mvar, >= 0 (o manual indica estritamente positivo).",
+          "colspec": {"start": 59, "end": 65},
+          "type": "float", "required": false, "minimum": 0
+        },
+        "Rtrf": {
+          "name": "Resistencia do transformador",
+          "description": "Resistencia por unidade em % associado a cada unidade do grupo. Rtrf e Xtrf vazios desabilitam a correcao da impedancia no ANAT0.",
+          "colspec": {"start": 65, "end": 71},
+          "type": "float", "required": false, "minimum": 0
+        },
+        "Xtrf": {
+          "name": "Reatancia do transformador",
+          "description": "Reatancia por unidade em % associado a cada unidade do grupo, >= 0 quando preenchida (o manual indica positiva).",
+          "colspec": {"start": 71, "end": 77},
+          "type": "float", "required": false, "minimum": 0
+        },
+        "%": {
+          "name": "Severidade",
+          "description": "Percentual de sobrecarga admitida para liberacao do numero maximo de unidades.",
+          "colspec": {"start": 77, "end": 80},
+          "type": "int", "required": false, "minimum": 0
+        }
+      }
+    },
+    "DMAQ": {
+      "header_suffix": " DGEI",
+      "fields": {
+        "Nb": {
+          "name": "Numero da barra de geracao",
+          "colspec": {"start": 0, "end": 5},
+          "type": "int", "required": true, "minimum": 1
+        },
+        "Gr": {
+          "name": "Grupo de maquinas",
+          "colspec": {"start": 8, "end": 10},
+          "type": "int", "required": true, "minimum": 1
+        },
+        "P": {
+          "name": "Fator de participacao ativa",
+          "description": "Percentual inteiro de potencia ativa do grupo; ANATEM 3.38. Vazio assume 100% no programa.",
+          "colspec": {"start": 11, "end": 14},
+          "type": "int", "required": false, "default": 100
+        },
+        "Q": {
+          "name": "Fator de participacao reativa",
+          "description": "Percentual inteiro de potencia reativa do grupo; ANATEM 3.38. Vazio assume 100% no programa.",
+          "colspec": {"start": 15, "end": 18},
+          "type": "int", "required": false, "default": 100
+        },
+        "Uni": {
+          "name": "Numero de unidades",
+          "description": "Unidades iguais da maquina equivalente; ANATEM 3.38.",
+          "colspec": {"start": 19, "end": 22},
+          "type": "int", "required": false, "default": 1, "minimum": 1
+        },
+        "Mg": {
+          "name": "Modelo de gerador",
+          "description": "Identificador do modelo DMDG.",
+          "colspec": {"start": 23, "end": 29},
+          "type": "int", "required": true, "minimum": 1
+        },
+        "Mt": {
+          "name": "Modelo de regulador de tensao",
+          "colspec": {"start": 30, "end": 36},
+          "type": "int", "required": false, "minimum": 1
+        },
+        "uMt": {
+          "name": "Regulador de tensao definido pelo usuario",
+          "colspec": {"start": 36, "end": 37},
+          "type": "str", "required": false, "enum": ["U", "u"]
+        },
+        "Mv": {
+          "name": "Modelo de regulador de velocidade",
+          "colspec": {"start": 37, "end": 43},
+          "type": "int", "required": false, "minimum": 1
+        },
+        "uMv": {
+          "name": "Regulador de velocidade definido pelo usuario",
+          "colspec": {"start": 43, "end": 44},
+          "type": "str", "required": false, "enum": ["U", "u"]
+        },
+        "Me": {
+          "name": "Modelo de estabilizador",
+          "colspec": {"start": 44, "end": 50},
+          "type": "int", "required": false, "minimum": 1
+        },
+        "uMe": {
+          "name": "Estabilizador definido pelo usuario",
+          "colspec": {"start": 50, "end": 51},
+          "type": "str", "required": false, "enum": ["U", "u"]
+        },
+        "Xvd": {
+          "name": "Reatancia de compensacao de queda de tensao",
+          "description": "Reatancia em % usada no sinal VTR.",
+          "colspec": {"start": 51, "end": 56},
+          "type": "float", "required": false
+        },
+        "Nbc": {
+          "name": "Barra controlada",
+          "description": "Vazio indica barra terminal; zero usa a barra controlada definida no DBAR.",
+          "colspec": {"start": 56, "end": 61},
+          "type": "int", "required": false, "minimum": 0
+        }
+      }
+    },
+    "BLT": {
+      "cod_exec": {
+        "DMDG": {
+          "variants": {
+            "MD01": {
+              "header_suffix": " MD01",
+              "fields": {
+                "No": {"name": "Numero do modelo", "colspec": {"start": 0, "end": 4}, "type": "int", "required": true, "minimum": 1},
+                "L'd": {"name": "Indutancia transitoria de eixo direto (%)", "colspec": {"start": 7, "end": 12}, "type": "float", "required": false},
+                "Ra": {"name": "Resistencia de armadura (%)", "colspec": {"start": 12, "end": 17}, "type": "float", "required": false},
+                "H": {"name": "Constante de inercia (s)", "colspec": {"start": 17, "end": 22}, "type": "float", "required": false},
+                "D": {"name": "Constante de amortecimento (pu/pu)", "colspec": {"start": 22, "end": 27}, "type": "float", "required": false},
+                "MVA": {"name": "Potencia aparente nominal (MVA)", "colspec": {"start": 27, "end": 32}, "type": "float", "required": false},
+                "Fr": {"name": "Frequencia sincrona (Hz)", "colspec": {"start": 32, "end": 34}, "type": "int", "required": false, "default": 60},
+                "CorFreq": {"name": "Correcao com a frequencia", "colspec": {"start": 35, "end": 36}, "type": "str", "required": false, "default": "N", "enum": ["S", "N", "s", "n"]}
+              }
+            },
+            "MD02": {
+              "header_suffix": " MD02",
+              "fields": {
+                "No": {"name": "Numero do modelo", "colspec": {"start": 0, "end": 4}, "type": "int", "required": true, "minimum": 1},
+                "CS": {"name": "Curva de saturacao DCST", "colspec": {"start": 7, "end": 11}, "type": "int", "required": false},
+                "Xd": {"name": "Indutancia sincrona de eixo direto (%)", "colspec": {"start": 12, "end": 17}, "type": "float", "required": false},
+                "Xq": {"name": "Indutancia sincrona de eixo em quadratura (%)", "colspec": {"start": 17, "end": 22}, "type": "float", "required": false},
+                "X'd": {"name": "Indutancia transitoria de eixo direto (%)", "colspec": {"start": 22, "end": 27}, "type": "float", "required": false},
+                "X\"d": {"name": "Indutancia subtransitoria de eixo direto (%)", "colspec": {"start": 32, "end": 37}, "type": "float", "required": false},
+                "Xl": {"name": "Indutancia de dispersao da armadura (%)", "colspec": {"start": 37, "end": 42}, "type": "float", "required": false},
+                "T'do": {"name": "Constante de tempo transitoria de eixo direto em circuito aberto (s)", "colspec": {"start": 42, "end": 47}, "type": "float", "required": false},
+                "T\"do": {"name": "Constante de tempo subtransitoria de eixo direto em circuito aberto (s)", "colspec": {"start": 52, "end": 57}, "type": "float", "required": false},
+                "T\"qo": {"name": "Constante de tempo subtransitoria de eixo em quadratura em circuito aberto (s)", "colspec": {"start": 57, "end": 62}, "type": "float", "required": false}
+              },
+              "continuation_fields": {
+                "No": {"name": "Numero do modelo repetido", "colspec": {"start": 0, "end": 4}, "type": "int", "required": true, "minimum": 1},
+                "Ra": {"name": "Resistencia de armadura (%)", "colspec": {"start": 7, "end": 12}, "type": "float", "required": false},
+                "H": {"name": "Constante de inercia (s)", "colspec": {"start": 12, "end": 17}, "type": "float", "required": false},
+                "D": {"name": "Constante de amortecimento (pu/pu)", "colspec": {"start": 17, "end": 22}, "type": "float", "required": false},
+                "MVA": {"name": "Potencia aparente nominal (MVA)", "colspec": {"start": 22, "end": 27}, "type": "float", "required": false},
+                "Fr": {"name": "Frequencia sincrona (Hz)", "colspec": {"start": 27, "end": 29}, "type": "int", "required": false, "default": 60},
+                "CorFreq": {"name": "Correcao com a frequencia", "colspec": {"start": 30, "end": 31}, "type": "str", "required": false, "default": "N", "enum": ["S", "N", "s", "n"]}
+              }
+            },
+            "MD03": {
+              "header_suffix": " MD03",
+              "fields": {
+                "No": {"name": "Numero do modelo", "colspec": {"start": 0, "end": 4}, "type": "int", "required": true, "minimum": 1},
+                "CS": {"name": "Curva de saturacao DCST", "colspec": {"start": 7, "end": 11}, "type": "int", "required": false},
+                "Xd": {"name": "Indutancia sincrona de eixo direto (%)", "colspec": {"start": 12, "end": 17}, "type": "float", "required": false},
+                "Xq": {"name": "Indutancia sincrona de eixo em quadratura (%)", "colspec": {"start": 17, "end": 22}, "type": "float", "required": false},
+                "X'd": {"name": "Indutancia transitoria de eixo direto (%)", "colspec": {"start": 22, "end": 27}, "type": "float", "required": false},
+                "X'q": {"name": "Indutancia transitoria de eixo em quadratura (%)", "colspec": {"start": 27, "end": 32}, "type": "float", "required": false},
+                "X\"d": {"name": "Indutancia subtransitoria de eixo direto (%)", "colspec": {"start": 32, "end": 37}, "type": "float", "required": false},
+                "Xl": {"name": "Indutancia de dispersao da armadura (%)", "colspec": {"start": 37, "end": 42}, "type": "float", "required": false},
+                "T'do": {"name": "Constante de tempo transitoria de eixo direto em circuito aberto (s)", "colspec": {"start": 42, "end": 47}, "type": "float", "required": false},
+                "T'qo": {"name": "Constante de tempo transitoria de eixo em quadratura em circuito aberto (s)", "colspec": {"start": 47, "end": 52}, "type": "float", "required": false},
+                "T\"do": {"name": "Constante de tempo subtransitoria de eixo direto em circuito aberto (s)", "colspec": {"start": 52, "end": 57}, "type": "float", "required": false},
+                "T\"qo": {"name": "Constante de tempo subtransitoria de eixo em quadratura em circuito aberto (s)", "colspec": {"start": 57, "end": 62}, "type": "float", "required": false}
+              },
+              "continuation_fields": {
+                "No": {"name": "Numero do modelo repetido", "colspec": {"start": 0, "end": 4}, "type": "int", "required": true, "minimum": 1},
+                "Ra": {"name": "Resistencia de armadura (%)", "colspec": {"start": 7, "end": 12}, "type": "float", "required": false},
+                "H": {"name": "Constante de inercia (s)", "colspec": {"start": 12, "end": 17}, "type": "float", "required": false},
+                "D": {"name": "Constante de amortecimento (pu/pu)", "colspec": {"start": 17, "end": 22}, "type": "float", "required": false},
+                "MVA": {"name": "Potencia aparente nominal (MVA)", "colspec": {"start": 22, "end": 27}, "type": "float", "required": false},
+                "Fr": {"name": "Frequencia sincrona (Hz)", "colspec": {"start": 27, "end": 29}, "type": "int", "required": false, "default": 60},
+                "CorFreq": {"name": "Correcao com a frequencia", "colspec": {"start": 30, "end": 31}, "type": "str", "required": false, "default": "N", "enum": ["S", "N", "s", "n"]}
+              }
+            }
+          }
+        },
+        "DCST": {
+          "header_suffix": "",
+          "fields": {
+            "No": {"name": "Numero da curva de saturacao", "colspec": {"start": 0, "end": 4}, "type": "int", "required": true, "minimum": 1},
+            "Tipo": {"name": "Tipo da curva de saturacao", "description": "1 ou 2: exponencial; 3: reta; 4: retas.", "colspec": {"start": 7, "end": 8}, "type": "int", "required": true, "enum": [1, 2, 3, 4]},
+            "P1": {"name": "Parametro 1", "description": "Y1 nos tipos 1, 3 e 4; A no tipo 2.", "colspec": {"start": 9, "end": 17}, "type": "float", "required": false},
+            "P2": {"name": "Parametro 2", "description": "Y2 nos tipos 1, 3 e 4; B no tipo 2.", "colspec": {"start": 18, "end": 26}, "type": "float", "required": false},
+            "P3": {"name": "Parametro 3", "description": "X1 nos tipos 1, 3 e 4; C no tipo 2.", "colspec": {"start": 27, "end": 35}, "type": "float", "required": false}
+          }
+        }
+      }
+    },
+    "BNT2": {
+      "fields": {
+        "Nb": {
+          "name": "Numero da barra terminal",
+          "description": "Identificador da barra no caso ANAREDE; obrigatorio, >= 1.",
+          "colspec": {"start": 0, "end": 5},
+          "type": "int", "required": true, "minimum": 1
+        },
+        "Gr": {
+          "name": "Grupo de maquinas",
+          "description": "Identificador do grupo no caso ANATEM; obrigatorio, >= 1.",
+          "colspec": {"start": 6, "end": 8},
+          "type": "int", "required": true, "minimum": 1
+        },
+        "Nome": {
+          "name": "Identificacao da barra",
+          "description": "Identificacao alfanumerica de ate oito caracteres. Difere do nome da barra no ANAREDE.",
+          "colspec": {"start": 9, "end": 17},
+          "type": "str", "required": true
+        },
+        "Uni": {
+          "name": "Numero de unidades",
+          "description": "Numero de unidades do grupo em operacao. Vazio desconsidera o grupo na etapa 2; atualizado pelo ANAT0 na etapa 1.",
+          "colspec": {"start": 18, "end": 21},
+          "type": "int", "required": false, "minimum": 1
+        },
+        "Ra": {
+          "name": "Resistencia de armadura",
+          "description": "Resistencia de uma unidade geradora em %, nao negativa.",
+          "colspec": {"start": 22, "end": 27},
+          "type": "float", "required": false, "minimum": 0
+        },
+        "X'd": {
+          "name": "Reatancia transitoria de eixo direto",
+          "description": "Reatancia de uma unidade geradora em %, nao negativa.",
+          "colspec": {"start": 28, "end": 33},
+          "type": "float", "required": false, "minimum": 0
+        },
+        "X\"d": {
+          "name": "Reatancia subtransitoria de eixo direto",
+          "description": "Reatancia de uma unidade geradora em %, nao negativa.",
+          "colspec": {"start": 34, "end": 39},
+          "type": "float", "required": false, "minimum": 0
+        },
+        "MVA": {
+          "name": "Base de potencia",
+          "description": "Base das resistencias e reatancias em MVA; obrigatoria, >= 0 (o manual indica positiva).",
+          "colspec": {"start": 40, "end": 45},
+          "type": "float", "required": true, "minimum": 0
+        }
+      }
+    }
+  }
+}

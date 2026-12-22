@@ -39,6 +39,49 @@ def _parse_colspec(colspec_text):
     return (inicio, fim)
 
 
+def _build_field_spec(code, fields):
+    """Materializa os campos de um layout JSON de largura fixa."""
+    if not isinstance(fields, dict):
+        raise ValueError(f"Bloco {code} com fields invalido: esperado objeto")
+
+    names = []
+    colspecs = []
+    field_meta = {}
+
+    for field_code, field in fields.items():
+        if not isinstance(field_code, str) or not field_code:
+            raise ValueError(f"Campo invalido em {code}: chave de campo ausente/invalida")
+        if not isinstance(field, dict):
+            raise ValueError(f"Campo invalido em {code}.{field_code}: esperado objeto")
+        if field_code in field_meta:
+            raise ValueError(f"Campo duplicado em {code}: {field_code}")
+
+        logical_type = field.get('type', 'str')
+        if logical_type not in ('str', 'int', 'float'):
+            raise ValueError(f"type invalido em {code}.{field_code}: {logical_type}")
+
+        names.append(field_code)
+        colspecs.append(_parse_colspec(field.get('colspec')))
+        field_meta[field_code] = {
+            'logical_type': logical_type,
+            'implicit_scale': field.get('implicit_scale', None),
+            'nullable': not bool(field.get('required', False)),
+            'preserve_trailing_dot': bool(
+                field.get('preserve_trailing_dot', field.get('preserve_trailing_dots', False))
+            ),
+            'allow_scientific': bool(field.get('allow_scientific', True)),
+            'name': field.get('name', field_code),
+            'description': field.get('description', ''),
+            'default': field.get('default', None),
+        }
+
+    return {
+        'colspecs': colspecs,
+        'names': tuple(names),
+        'field_meta': field_meta,
+    }
+
+
 def _load_specs_from_json(json_path=None):
     """Carrega o schema JSON canonico e materializa estruturas de runtime.
 
@@ -69,47 +112,9 @@ def _load_specs_from_json(json_path=None):
         if code in fwf_specs:
             raise ValueError(f"Codigo duplicado no JSON: {code}")
 
-        fields = block.get('fields', {})
-        if not isinstance(fields, dict):
-            raise ValueError(f"Bloco {code} com fields invalido: esperado objeto")
-
-        names = []
-        colspecs = []
-        field_meta = {}
-
-        for field_code, field in fields.items():
-            if not isinstance(field_code, str) or not field_code:
-                raise ValueError(f"Campo invalido em {code}: chave de campo ausente/invalida")
-            if not isinstance(field, dict):
-                raise ValueError(f"Campo invalido em {code}.{field_code}: esperado objeto")
-            if field_code in field_meta:
-                raise ValueError(f"Campo duplicado em {code}: {field_code}")
-
-            logical_type = field.get('type', 'str')
-            if logical_type not in ('str', 'int', 'float'):
-                raise ValueError(f"type invalido em {code}.{field_code}: {logical_type}")
-
-            names.append(field_code)
-            colspecs.append(_parse_colspec(field.get('colspec')))
-            field_meta[field_code] = {
-                'logical_type': logical_type,
-                'implicit_scale': field.get('implicit_scale', None),
-                'nullable': not bool(field.get('required', False)),
-                'preserve_trailing_dot': bool(
-                    field.get('preserve_trailing_dot', field.get('preserve_trailing_dots', False))
-                ),
-                'allow_scientific': bool(field.get('allow_scientific', True)),
-                'name': field.get('name', field_code),
-                'description': field.get('description', ''),
-                'default': field.get('default', None),
-            }
-
-        if names:
-            fwf_specs[code] = {
-                'colspecs': colspecs,
-                'names': tuple(names),
-                'field_meta': field_meta,
-            }
+        spec = _build_field_spec(code, block.get('fields', {}))
+        if spec['names']:
+            fwf_specs[code] = spec
         block_rules[code] = {
             'has_terminator': bool(block.get('has_terminator', True)),
             'header_suffix': block.get('header_suffix', ''),

@@ -764,7 +764,7 @@
           "name": "Extremidade",
           "description": "Numero da barra da extremidade do circuito na qual esta conectado o banco shunt.",
           "colspec": {"start": 46, "end": 51},
-          "type": "str",
+          "type": "int",
           "required": false,
           "default": null
         },
